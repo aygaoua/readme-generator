@@ -6,12 +6,13 @@
 [![CI](https://github.com/aygaoua/readme-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/aygaoua/readme-generator/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/aygaoua/readme-generator/actions/workflows/codeql.yml/badge.svg)](https://github.com/aygaoua/readme-generator/actions/workflows/codeql.yml)
 [![Socket Badge](https://socket.dev/api/badge/npm/package/aygaoua-readme-generator)](https://socket.dev/npm/package/aygaoua-readme-generator)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/aygaoua/readme-generator/badge)](https://securityscorecards.dev/viewer/?uri=github.com/aygaoua/readme-generator)
 
 A smart CLI tool that generates professional `README.md` files by **auto-detecting** project info from `package.json` and git config — so you answer fewer questions.
 
 ---
 
-## ✨ What's New in v1.9.3
+## ✨ What's New in v1.9.6
 
 - **🔒 Security Fix** — Replaced `inquirer` dependency with Node.js built-in `readline` to eliminate shell-access risk (`node:child_process` via `@inquirer/external-editor`). Zero dependencies, zero vulnerabilities.
 - **📦 Zero Dependencies** — No production dependencies; uses only Node.js built-in modules (`fs`, `path`, `url`, `os`, `readline`).

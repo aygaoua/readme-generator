@@ -1,0 +1,18 @@
+# Code owners
+# https://docs.github.com/repositories/managing-your-repositorys-features/about-code-owners
+
+# Default owners for everything
+*       @aygaoua
+
+# Documentation
+/docs/            @aygaoua
+*.md              @aygaoua
+
+# Security-related files
+SECURITY.md       @aygaoua
+socket.yml        @aygaoua
+.github/          @aygaoua
+
+# Package configuration
+package.json      @aygaoua
+package-lock.json @aygaoua
