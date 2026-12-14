@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
-import inquirer from 'inquirer';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import os from 'os';
+import readline from 'readline';
 
 // --- HELPERS ---
 
@@ -110,6 +110,53 @@ const detectProjectInfo = () => {
     email: authorEmail || gitConfig('user.email'),
     author: authorName || gitConfig('user.name'),
   };
+};
+
+// --- READLINE PROMPTS (replaces inquirer to avoid shell-access dependencies) ---
+
+const ask = (rl, prompt) => new Promise((resolve) => rl.question(prompt, resolve));
+
+/** Prompt the user with a single question, retrying on validation failure. */
+const promptQuestion = async (rl, question) => {
+  const { type, message, default: defaultValue, choices, validate } = question;
+
+  while (true) {
+    let answer;
+
+    if (type === 'confirm') {
+      const yesNo = defaultValue ? 'Y/n' : 'y/N';
+      answer = await ask(rl, `${message} (${yesNo}): `);
+      if (answer === '') { answer = defaultValue; }
+      else { answer = ['y', 'yes', 'true', '1'].includes(answer.trim().toLowerCase()); }
+    } else if (type === 'list') {
+      choices.forEach((c, i) => { console.log(`  ${i + 1}) ${c}`); });
+      answer = await ask(rl, `${message}: `);
+      const idx = parseInt(answer.trim(), 10) - 1;
+      answer = (idx >= 0 && idx < choices.length) ? choices[idx] : choices[0];
+    } else {
+      answer = await ask(rl, `${message}${defaultValue ? ` (${defaultValue})` : ''}: `);
+      if (answer === '') { answer = defaultValue; }
+    }
+
+    if (validate) {
+      const result = validate(answer);
+      if (result !== true) {
+        console.log(`  ${result}`);
+        continue;
+      }
+    }
+
+    return answer;
+  }
+};
+
+/** Prompt the user with all questions, returning an object of answers. */
+const promptAll = async (rl, questions) => {
+  const answers = {};
+  for (const question of questions) {
+    answers[question.name] = await promptQuestion(rl, question);
+  }
+  return answers;
 };
 
 // --- LICENSE MAP ---
@@ -283,7 +330,13 @@ const init = async () => {
     return;
   }
 
+  let rl;
   try {
+    rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+
     const detected = detectProjectInfo();
 
     const autoDetected = [];
@@ -301,7 +354,7 @@ const init = async () => {
     }
 
     const questions = buildQuestions(detected);
-    const answers = await inquirer.prompt(questions);
+    const answers = await promptAll(rl, questions);
 
     // Merge detected values with user answers (user answers take priority)
     const data = { ...detected, ...answers };
@@ -311,12 +364,11 @@ const init = async () => {
 
     // Warn before overwriting
     if (fs.existsSync(outputFile)) {
-      const { overwrite } = await inquirer.prompt([{
+      const overwrite = await promptQuestion(rl, {
         type: 'confirm',
-        name: 'overwrite',
         message: `${outputFile} already exists. Overwrite?`,
         default: false,
-      }]);
+      });
       if (!overwrite) {
         console.log('Aborted.');
         return;
@@ -333,6 +385,8 @@ const init = async () => {
       console.error('❌  An error occurred:', error.message);
     }
     process.exitCode = 1;
+  } finally {
+    if (rl) { rl.close(); }
   }
 };
 
