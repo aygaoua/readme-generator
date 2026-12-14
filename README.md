@@ -1,7 +1,7 @@
 # aygaoua-readme-generator
 
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node](https://img.shields.io/badge/Node-%3E%3D18-green.svg)](https://nodejs.org/)
+[![Node](https://img.shields.io/badge/Node-%3E%3D20.12-green.svg)](https://nodejs.org/)
 [![npm](https://img.shields.io/npm/v/aygaoua-readme-generator.svg)](https://www.npmjs.com/package/aygaoua-readme-generator)
 [![CI](https://github.com/aygaoua/readme-generator/actions/workflows/ci.yml/badge.svg)](https://github.com/aygaoua/readme-generator/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/aygaoua/readme-generator/actions/workflows/codeql.yml/badge.svg)](https://github.com/aygaoua/readme-generator/actions/workflows/codeql.yml)
@@ -11,26 +11,23 @@ A smart CLI tool that generates professional `README.md` files by **auto-detecti
 
 ---
 
-## ✨ What's New in v1.8.0
+## ✨ What's New in v1.9.3
 
-- **🔒 Supply Chain Security** — Added dependency review workflow, OpenSSF Scorecard, and socket.yml configuration.
-- **📋 Code of Conduct** — Adopted Contributor Covenant v2.1 for community standards.
-- **🔧 Dependabot Fixes** — Properly configured Dependabot for npm and GitHub Actions ecosystems.
-- **📝 Complete Changelog** — Full version history from v1.0.0 to v1.8.0.
+- **🔒 Security Fix** — Replaced `inquirer` dependency with Node.js built-in `readline` to eliminate shell-access risk (`node:child_process` via `@inquirer/external-editor`). Zero dependencies, zero vulnerabilities.
+- **📦 Zero Dependencies** — No production dependencies; uses only Node.js built-in modules (`fs`, `path`, `url`, `os`, `readline`).
+- **🔐 Supply Chain Security** — Socket.dev monitoring, dependency review, CodeQL scanning, and OpenSSF Scorecard integration.
 
 ---
 
 ## Features
 
 - **Auto-detection** — Reads your `package.json` and git config to pre-fill project name, license, GitHub username, email, install & test commands.
-- **3 README templates** — Minimal (clean & concise), Standard (balanced), Detailed (full-featured with Features, Roadmap, Acknowledgments).
-- **Emoji section headers** — Optionally prefix headings with thematic emoji (🚀 Installation, 📜 License, etc.).
-- **Inline preview** — Previews the generated markdown directly in the terminal before writing to disk.
-- **Input validation & Overwrite protection** — Validates required fields/emails and warns before replacing existing files.
+- **Input validation** — Validates required fields, email format, and `.md` filename extension.
+- **Overwrite protection** — Prompts before replacing an existing `README.md`.
 - **Custom output filename** — Choose any `.md` filename you want.
 - **License badges** — Automatically adds a Shields.io badge matching your project license.
 - **Dynamic sections** — Skips sections like Tests if no command is detected.
-- **Interactive CLI UI** — Powered by Inquirer for a polished terminal experience.
+- **Zero-dependency CLI** — Built entirely with Node.js built-in modules; no third-party runtime dependencies.
 
 ---
 
@@ -48,7 +45,7 @@ npx aygaoua-readme-generator
 
 ### Requirements
 
-- **Node.js** >= 18.0.0
+- **Node.js** >= 20.12
 - **npm** >= 8.0.0
 
 ---
@@ -64,7 +61,7 @@ readme-gen
 The tool will:
 
 1. **Auto-detect** your project name, description, license, GitHub username, email, and test commands from `package.json` and `.git/config`.
-2. **Prompt** you only for information it couldn't detect.
+2. **Prompt** you only for information it couldn't detect (using Node.js built-in readline).
 3. **Generate** a polished `README.md` with proper formatting, badges, and table of contents.
 
 ### CLI Options
@@ -81,6 +78,7 @@ The generated README includes:
 - **License badge** from Shields.io
 - **Table of Contents** with anchor links
 - **Description**, **Installation**, **Usage** sections
+- **License** section with SPDX identifier
 - **Contributing guidelines** and **Questions** with your contact info
 - **Tests section** (only if a test command is detected)
 
@@ -114,7 +112,7 @@ npm install
 npm test
 ```
 
-Runs 19 unit tests using Node.js built-in test runner covering:
+Runs 20 unit tests using Node.js built-in test runner covering:
 
 - Markdown generation and section rendering
 - Prompt logic and auto-detection skipping
@@ -135,11 +133,13 @@ Uses ESLint with strict rules for code quality.
 
 This project takes security seriously:
 
-- **Provenance** — All npm releases include provenance attestations via OIDC Trusted Publishing
-- **CodeQL** — Automated vulnerability scanning on every push and PR
-- **Dependency Review** — PRs are scanned for risky dependency changes
-- **OpenSSF Scorecard** — Continuous security scoring and assessment
-- **Socket.dev** — Real-time supply chain security monitoring
+- **Zero runtime dependencies** — No third-party packages in production, eliminating supply chain risks from transitive dependencies.
+- **No shell access** — Does not use `node:child_process` or spawn any system shells.
+- **Provenance** — All npm releases include provenance attestations via OIDC Trusted Publishing.
+- **CodeQL** — Automated vulnerability scanning on every push and PR.
+- **Dependency Review** — PRs are scanned for risky dependency changes.
+- **OpenSSF Scorecard** — Continuous security scoring and assessment.
+- **Socket.dev** — Real-time supply chain security monitoring.
 
 For vulnerability reports, see [SECURITY.md](SECURITY.md).
 
