@@ -58,9 +58,7 @@
     "url": "https://github.com/aygaoua/readme-generator/issues"
   },
   "homepage": "https://github.com/aygaoua/readme-generator#readme",
-  "dependencies": {
-    "inquirer": "15.0.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "eslint": "^10.7.0",
